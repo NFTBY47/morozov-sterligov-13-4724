@@ -36,11 +36,12 @@ class ClearingBatch:
         if any(item.transaction_id==tx.transaction_id for item in self.transactions):
             raise DomainError("DUPLICATE_TRANSACTION")
 
-    def add_transaction(self,tx):
-        return legacy_l4_clearingbatch_add_transaction(self, tx)
+    def add_transaction(self, tx):
+        self.validate_add(tx)
+        self._transactions.append(tx)
 
     def total(self):
-        return legacy_l4_clearingbatch_total(self)
+        return total_money((tx.amount for tx in self.transactions), self.currency)
 
     def close(self):
         if self.status!="OPEN":
@@ -48,14 +49,3 @@ class ClearingBatch:
         if not self.transactions:
             raise DomainError("EMPTY_BATCH")
         self._status="CLOSED"
-
-
-# ЛР4: временный процедурный путь. Перенесите реализацию в названный метод объекта и удалите эту функцию.
-def legacy_l4_clearingbatch_add_transaction(owner, tx):
-    owner.validate_add(tx)
-    owner._transactions.append(tx)
-
-
-# ЛР4: временный процедурный путь. Перенесите реализацию в названный метод объекта и удалите эту функцию.
-def legacy_l4_clearingbatch_total(owner):
-    return total_money((tx.amount for tx in owner.transactions), owner.currency)
