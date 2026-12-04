@@ -1,13 +1,12 @@
 from app.domain.clearing import ClearingBatch
-from app.domain.eligibility import MaximumBatchCountRule,MaximumBatchAmountRule
-from app.support.types import checked,money,batch_snapshot,ensure_unassigned,total_money,BatchSnapshot
 from app.support.errors import DomainError
+from app.support.types import batch_snapshot, checked, ensure_unassigned
 
 
 class ClearingService:
-    def __init__(self,repository,rules=()):
-        self._repository=repository
-        self._rules=[MaximumBatchCountRule(3),MaximumBatchAmountRule(money("100"))]
+    def __init__(self, repository, rules=()):
+        self._repository = repository
+        self._rules = tuple(rules)
 
     def create_batch(self,batch_id,currency):
         batch=self._repository.add(ClearingBatch(batch_id,currency))
@@ -16,8 +15,16 @@ class ClearingService:
     def get_batch(self,batch_id):
         return batch_snapshot(self._repository.get(batch_id))
 
-    def add(self,batch_id,tx):
-        raise NotImplementedError("ЛР5: реализуйте ClearingService.add по TASK.md")
+    def add(self, batch_id, tx):
+        batch = self._repository.get(batch_id)
+        batch.validate_add(tx)
+        ensure_unassigned(self._repository, tx.transaction_id)
+        for rule in self._rules:
+            result = checked(rule.check(batch, tx))
+            if not result.allowed:
+                raise DomainError(result.code)
+        batch.add_transaction(tx)
+        return self.get_batch(batch_id)
 
     def close(self,batch_id):
         self._repository.get(batch_id).close()
