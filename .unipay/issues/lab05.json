@@ -1,0 +1,39 @@
+{
+  "course": "unipay-oop",
+  "files": {
+    ".github/workflows/lab05.yml": "4df159c88f0e19f9065bc2f44b8208b9f0dc8d518d344d17635aad9d77bc747d",
+    "labs/lab05/REFERENCE.md": "162117b71204c0cb954d792c6c7cad5d52b6046a74c780b2ddc8d268008c31f6",
+    "labs/lab05/STARTER-STATE.md": "e2970740c33c87592ab79ae852e293ffa99677e95bd1c80b1e800aaf6816a471",
+    "labs/lab05/TASK.md": "9db595c35f44eb1f73ed31587c858ed247e372a20cb6a5743c10be6d25471db4",
+    "labs/lab05/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "labs/lab05/app/api.py": "a73914ad78754f7c4179096c8de7cead8fa2b3c1a032d0e636e3bac4ad07da37",
+    "labs/lab05/app/domain/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "labs/lab05/app/domain/adapters.py": "1f9569f5a221eac574e62c2b09f6085c4e7dbb350533f82eb33d68237326214f",
+    "labs/lab05/app/domain/clearing.py": "f735c9e501417d5d6afcff8d016b5e472e740b3b3cf5c41c306e1bead452dc2c",
+    "labs/lab05/app/domain/eligibility.py": "3e4b03f538e15c7e3f0002de5ee4624244f1c48551c8ebd3cbd8b23a4f5a732d",
+    "labs/lab05/app/services/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "labs/lab05/app/services/assembly.py": "6287cff0a18f2729fbe63122192ccc489fc4fd875609dcaf4c0ca48634fed1fc",
+    "labs/lab05/app/services/clearing_service.py": "43176723aad2b73b843a9a5dde51f1625ede82863a3673e198726a3f01c2c39e",
+    "labs/lab05/app/support/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "labs/lab05/app/support/errors.py": "ce3b7a67a344a59c282e6dce34f178dd047466712697eaa8dbd9cace93fabaf3",
+    "labs/lab05/app/support/money.py": "f498773c7642b2a19682b8d71b08cf8f049131ca5e363a2ac111825905b15f5c",
+    "labs/lab05/app/support/types.py": "5d3a6e2b2ef802f045c76c0b300f776b51a87aee5447762ffddfe3a63b8697d4",
+    "labs/lab05/bonus_tests/test_bonus.py": "ba91b8a88479b7e38151b542de1e07145e464b59ece02c0069efd78981909cde",
+    "labs/lab05/conftest.py": "155c516061e0bfbe0f30e4215d6098c203a0fa0f7201afd88fe9de9b1459bddc",
+    "labs/lab05/protected-files.json": "8414e64d6c72b6edbd374867a323639cfa2328a4bcdf3c520a919dc87837c5b7",
+    "labs/lab05/pytest.ini": "0a7768bbb53a890047c800347d2a817bbcc0294dfa4f48b8457954b5d75a6f5a",
+    "labs/lab05/tests/test_contract.py": "8afb10f6381aa02c3624cc8b14f7dc8049eebc39375f705cdff55f9fd0cbe983",
+    "labs/lab05/tests/test_progression.py": "bd8b2d45684b50baf04750db1df2af008698575303df10e750124b198b6938b9",
+    "labs/lab05/tests/test_review_contract.py": "df15b10539f4664209943fe124dd85e5fa4e9e4c50e78738b2e982ea59168c11"
+  },
+  "format": 1,
+  "lab": 5,
+  "runtime_sha256": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    "check.py": "13d78e782ae8486fd09b71adb8fe2d57b9555c17333cbaa233b2ebc504dfaa3a",
+    "requirements.txt": "693d97bdd0fb5283060c3efadf25a90d0c3b59be09b25fac59f5f1c68a1f993b"
+  },
+  "source_commit": "b11440942dd066bd4130f8045b034095a611dcfe",
+  "source_tree": "6fe5d9b704d98dba3c4698ae79d87ff84d123db1",
+  "variant": "clearing"
+}
