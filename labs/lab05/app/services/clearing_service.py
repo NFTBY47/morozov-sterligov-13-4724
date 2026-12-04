@@ -31,10 +31,22 @@ class ClearingService:
         return self.get_batch(batch_id)
 
     def open_batches(self):
-        raise NotImplementedError("ЛР5: реализуйте ClearingService.open_batches по TASK.md")
+        return tuple(
+            self.get_batch(batch.batch_id)
+            for batch in self._repository.all()
+            if batch.status == "OPEN"
+        )
 
     def totals_by_currency(self):
-        raise NotImplementedError("ЛР5: реализуйте ClearingService.totals_by_currency по TASK.md")
+        totals = {}
+        for batch in self._repository.all():
+            currency = batch.currency
+            batch_total = batch.total()
+            if currency in totals:
+                totals[currency] = totals[currency].add(batch_total)
+            else:
+                totals[currency] = batch_total
+        return totals
 
 def make_entity(*args, **kwargs):
     return ClearingBatch(*args, **kwargs)
