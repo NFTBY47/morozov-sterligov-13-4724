@@ -46,10 +46,20 @@ class ClearingRuleGroup(ClearingEligibilityRule):
     """Последовательность правил: первый отказ, без изменения входных объектов."""
 
     def __init__(self, rules):
-        raise NotImplementedError("ЛР6: реализуйте ClearingRuleGroup.__init__ по TASK.md")
+        try:
+            rules = tuple(rules)
+        except TypeError as error:
+            raise DomainError("INVALID_CONFIG") from error
+        if any(not isinstance(rule, ClearingEligibilityRule) for rule in rules):
+            raise DomainError("INVALID_CONFIG")
+        self._rules = rules
 
     def check(self, batch, tx):
-        raise NotImplementedError("ЛР6: реализуйте ClearingRuleGroup.check по TASK.md")
+        for rule in self._rules:
+            result = checked(rule.check(batch, tx))
+            if not result.allowed:
+                return result
+        return CheckResult(True)
 
 
 class AllowedMerchantRule(ClearingEligibilityRule):
