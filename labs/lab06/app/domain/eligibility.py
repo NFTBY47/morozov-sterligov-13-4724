@@ -1,7 +1,7 @@
-from app.support.types import CheckResult, checked
-from abc import ABC,abstractmethod
-from app.support.types import CheckResult,Money,result_code
+from abc import ABC, abstractmethod
+
 from app.support.errors import DomainError
+from app.support.types import CheckResult, Money, checked, identifier
 
 
 class ClearingEligibilityRule(ABC):
@@ -36,8 +36,10 @@ class MaximumBatchAmountRule(ClearingEligibilityRule):
 
 
 class SingleMerchantRule(ClearingEligibilityRule):
-    def check(self,batch,tx):
-        raise NotImplementedError("ЛР6: один магазин")
+    def check(self, batch, tx):
+        if any(item.merchant_id != tx.merchant_id for item in batch.transactions):
+            return CheckResult(False, "MIXED_MERCHANTS")
+        return CheckResult(True)
 
 
 class ClearingRuleGroup(ClearingEligibilityRule):
@@ -52,7 +54,14 @@ class ClearingRuleGroup(ClearingEligibilityRule):
 
 class AllowedMerchantRule(ClearingEligibilityRule):
     def __init__(self, merchant_ids):
-        raise NotImplementedError("ЛР6: реализуйте AllowedMerchantRule.__init__ по TASK.md")
+        if isinstance(merchant_ids, (str, bytes)):
+            raise DomainError("INVALID_CONFIG")
+        try:
+            self._merchant_ids = frozenset(identifier(merchant_id) for merchant_id in merchant_ids)
+        except (DomainError, TypeError) as error:
+            raise DomainError("INVALID_CONFIG") from error
 
     def check(self, batch, tx):
-        raise NotImplementedError("ЛР6: реализуйте AllowedMerchantRule.check по TASK.md")
+        if tx.merchant_id not in self._merchant_ids:
+            return CheckResult(False, "MERCHANT_NOT_ALLOWED")
+        return CheckResult(True)
